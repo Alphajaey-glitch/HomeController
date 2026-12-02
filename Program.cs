@@ -1,3 +1,5 @@
+using ControllersExample.Controllers;
+
 namespace ControllersExample
 {
     public class Program
@@ -5,9 +7,11 @@ namespace ControllersExample
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            builder.Services.AddControllers();
+            
             var app = builder.Build();
-
-            app.MapGet("/", () => "Hello World!");
+            app.UseStaticFiles();
+            app.MapControllers();
 
             app.Run();
         }
